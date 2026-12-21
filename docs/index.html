@@ -33,15 +33,15 @@ body{overflow-x:clip;container-type:inline-size}
 .hero-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(16 30 25/.70) 0%,rgb(16 30 25/.69) 38%,rgb(16 30 25/.52) 58%,rgb(16 30 25/.60) 100%)}
 @media(max-width:740px){.hero{min-height:0;gap:80px}.hero-backdrop{bottom:146px}.hero-backdrop::after{background:linear-gradient(to bottom,rgb(16 30 25/.70) 0%,rgb(16 30 25/.70) 70%,rgb(16 30 25/.52) 100%)}}
 @media(forced-colors:active){.hero-backdrop{display:none}}
-/* A looping, illustrated P-QRS-T trace, not a live sensor. */
+/* Six illustrated heartbeat motifs on a seamless scrolling strip. */
 .signal .trace-run,.signal .leaf-one,.signal .leaf-two,.signal .spores,.signal .signal-grid{animation:none}
-.hero-art.motion-ready .trace-run{animation:trace-drift 1.2s linear infinite}
+.hero-art.motion-ready .trace-run{animation:trace-drift 14.4s linear infinite}
 .hero-art.motion-ready .leaf-one{animation:leaf-sway 5.14s ease-in-out infinite alternate;transform-origin:0 110px}
 .hero-art.motion-ready .leaf-two{animation:leaf-sway 6.28s ease-in-out infinite alternate-reverse;transform-origin:300px 6px}
 .hero-art.motion-ready .spores{animation:spore-drift 6.86s ease-in-out infinite alternate}
 .hero-art.motion-ready .signal-grid{animation:grid-breathe 6.86s ease-in-out infinite alternate}
 .hero-art.motion-ready:not(.playing) .signal *{animation-play-state:paused}
-@keyframes trace-drift{from{transform:translateX(0)}to{transform:translateX(-105px)}}
+@keyframes trace-drift{from{transform:translateX(0)}to{transform:translateX(-630px)}}
 @keyframes leaf-sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
 @keyframes spore-drift{from{transform:translate(0,3px);opacity:.42}to{transform:translate(3px,-4px);opacity:.88}}
 @keyframes grid-breathe{from{opacity:.54}to{opacity:.96}}
@@ -51,11 +51,11 @@ body{overflow-x:clip;container-type:inline-size}
 .motion-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .contact-email{overflow-wrap:anywhere}
 
-.hero-motes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 82%,transparent)}
-.hero-motes i{position:absolute;left:var(--x);top:var(--y);width:var(--dot);height:var(--dot);border-radius:50%;background:#ddeaaf;box-shadow:0 0 8px 1px #a8c681;opacity:.17}
+.hero-motes{position:absolute;inset-block:0;left:50%;width:100vw;width:100cqw;transform:translateX(-50%);z-index:-1;pointer-events:none;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 82%,transparent)}
+.hero-motes i{position:absolute;left:var(--x);top:var(--y);width:var(--dot);height:var(--dot);border-radius:50%;background:#e8f1b9;box-shadow:0 0 9px 2px rgb(185 222 133/.52);opacity:.55}
 .hero.motion-ready .hero-motes i{animation:mote-wander var(--time) ease-in-out var(--phase) infinite alternate}
 .hero.motion-ready:not(.playing) .hero-motes i{animation-play-state:paused}
-@keyframes mote-wander{0%{transform:translate(0,6px);opacity:.14}55%{opacity:.48}100%{transform:translate(var(--drift),-29px);opacity:.2}}
+@keyframes mote-wander{0%{transform:translate(0,12px);opacity:.30}55%{opacity:.86}100%{transform:translate(var(--drift),-43px);opacity:.46}}
 @media(max-width:740px){.hero-motes{bottom:146px;mask-image:linear-gradient(to bottom,transparent,#000 24%,#000 85%,transparent)}}
 @media(forced-colors:active){.hero-motes{display:none}}
 
@@ -80,7 +80,7 @@ body{overflow-x:clip;container-type:inline-size}
   <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax slice" focusable="false">
     <image class="greenpath-image" href="greenpath-bench.webp" width="1672" height="941"/>
   </svg>
-</div><div class="hero-motes" aria-hidden="true"><i style="--x:34%;--y:31%;--dot:2.6px;--time:13s;--phase:-4s;--drift:19px"></i><i style="--x:62%;--y:49%;--dot:4px;--time:17s;--phase:-2s;--drift:-14px"></i><i style="--x:57%;--y:65%;--dot:2.9px;--time:14s;--phase:-9s;--drift:19px"></i><i style="--x:74%;--y:19%;--dot:3.1px;--time:13s;--phase:-2s;--drift:-14px"></i><i style="--x:80%;--y:68%;--dot:4.2px;--time:16s;--phase:-8s;--drift:19px"></i><i style="--x:90%;--y:54%;--dot:2.2px;--time:15s;--phase:-5s;--drift:-14px"></i><i style="--x:71%;--y:78%;--dot:4.8px;--time:18s;--phase:-12s;--drift:19px"></i><i style="--x:45%;--y:70%;--dot:3px;--time:17s;--phase:-4s;--drift:-14px"></i><i style="--x:66%;--y:39%;--dot:2.6px;--time:12s;--phase:-1s;--drift:19px"></i><i style="--x:84%;--y:34%;--dot:2.9px;--time:19s;--phase:-9s;--drift:-14px"></i><i style="--x:53%;--y:22%;--dot:2.5px;--time:13s;--phase:-11s;--drift:19px"></i><i style="--x:95%;--y:76%;--dot:3.8px;--time:16s;--phase:-4s;--drift:-14px"></i></div>
+</div><div class="hero-motes" aria-hidden="true"><i style="--x:8%;--y:27%;--dot:3.5px;--time:10s;--phase:-1s;--drift:28px"></i><i style="--x:13%;--y:70%;--dot:4px;--time:17s;--phase:-4s;--drift:-23px"></i><i style="--x:19%;--y:43%;--dot:2.7px;--time:16s;--phase:-7s;--drift:28px"></i><i style="--x:26%;--y:80%;--dot:3.2px;--time:15s;--phase:-10s;--drift:-23px"></i><i style="--x:31%;--y:21%;--dot:3.5px;--time:14s;--phase:-2s;--drift:28px"></i><i style="--x:37%;--y:64%;--dot:2.6px;--time:13s;--phase:-5s;--drift:-23px"></i><i style="--x:42%;--y:88%;--dot:3.8px;--time:12s;--phase:-8s;--drift:28px"></i><i style="--x:47%;--y:39%;--dot:4.2px;--time:11s;--phase:-11s;--drift:-23px"></i><i style="--x:52%;--y:66%;--dot:3.8px;--time:10s;--phase:-3s;--drift:28px"></i><i style="--x:56%;--y:22%;--dot:3.5px;--time:17s;--phase:-6s;--drift:-23px"></i><i style="--x:61%;--y:69%;--dot:4.7px;--time:16s;--phase:-9s;--drift:28px"></i><i style="--x:66%;--y:84%;--dot:3.6px;--time:15s;--phase:-1s;--drift:-23px"></i><i style="--x:70%;--y:29%;--dot:3.1px;--time:14s;--phase:-4s;--drift:28px"></i><i style="--x:74%;--y:73%;--dot:4.7px;--time:13s;--phase:-7s;--drift:-23px"></i><i style="--x:81%;--y:86%;--dot:3.6px;--time:12s;--phase:-10s;--drift:28px"></i><i style="--x:86%;--y:21%;--dot:4.4px;--time:11s;--phase:-2s;--drift:-23px"></i><i style="--x:91%;--y:58%;--dot:4.2px;--time:10s;--phase:-5s;--drift:28px"></i><i style="--x:96%;--y:37%;--dot:3.2px;--time:17s;--phase:-8s;--drift:-23px"></i></div>
 <div><p class="mono eyebrow">Computer science student · backend &amp; DevOps</p>
 <h1>Rahul <i>Halli.</i></h1>
 <p class="lede">I like building the stuff behind the button: APIs, background jobs, and things that need to happen in real time. I also turned my Spotify history into a dashboard, because the yearly recap wasn’t enough.</p>
@@ -88,13 +88,13 @@ body{overflow-x:clip;container-type:inline-size}
 </div>
 <div class="hero-art">
 <div class="art-top mono"><span><i class="light"></i> Desk signal</span><span>RH / 01</span></div>
-<svg class="signal" viewBox="0 0 300 117" role="img" aria-label="Illustrated heartbeat waveform with leaves" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" stroke="#364D3C" stroke-width="1" fill="none"/></pattern><path id="ecg-beat" d="M0 59h13q3 0 6-4t7 0q3 4 7 4h6l4 4 5-31 6 48 6-21h6q4 0 8-6t9 0q4 6 10 6h12"/></defs>
+<svg class="signal" viewBox="0 0 300 117" role="img" aria-label="Illustrated heartbeat waveform with leaves" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" stroke="#364D3C" stroke-width="1" fill="none"/></pattern><g id="heartbeat-sequence"><path transform="translate(0 0)" d="M0 59H30l3-11 5 22 10-40 9 37 4-8H105"/><path transform="translate(105 0)" d="M0 59H19l4-5 4 10 5-10 5 23 12-40 8 29 3-7H105"/><path transform="translate(210 0)" d="M0 59H17l3-5 5 5h11l7-22 11 43 4-21h8l4-10 9 20 3-10H105"/><path transform="translate(315 0)" d="M0 59H19l2-12 7 26 6-30 7 29 7-20 7 12 3-5H105"/><path transform="translate(420 0)" d="M0 59H19l3-8 7 18 5-26 8 20 2-11 4 7h10l4-11 8 27 6-35 5 23 3-9 3 5H105"/><path transform="translate(525 0)" d="M0 59H19l4-9 4 9h8l5 16 10-35 5 19h7l3-6 4 6h7l3-6 7 24 4-18H105"/></g></defs>
 <rect class="signal-grid" width="300" height="117" fill="url(#grid)"/><path d="M0 59h300" stroke="#638365" stroke-dasharray="3 5"/>
-<g class="trace-run" fill="none" stroke="#A8C681" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#ecg-beat"/><use href="#ecg-beat" x="105"/><use href="#ecg-beat" x="210"/><use href="#ecg-beat" x="315"/></g><g aria-hidden="true" fill="none" stroke="#719360" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+<g class="trace-run" fill="none" stroke="#A8C681" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#heartbeat-sequence"/><use href="#heartbeat-sequence" x="630"/></g><g aria-hidden="true" fill="none" stroke="#719360" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
 <path class="leaf-one" d="M0 110C26 105 41 104 69 84M14 107c-6-12-5-21 0-27 6 8 8 16 5 25M25 105c1-13 7-20 16-24-1 11-6 18-15 24M32 115c12-8 23-11 34-9-6 9-17 10-34 9M45 100c2-11 6-16 16-20-2 9-7 15-16 20M78 117c3-8 10-14 17-16-1 7-6 13-11 16"/>
 <path class="leaf-two" d="M300 6c-27 12-51 18-82 16m49-4c8 4 13 8 15 16-11-2-19-6-23-14m22-8c6 3 14 8 17 17-8-1-17-6-22-15m-34 8c7 5 10 10 11 16-10-3-16-8-19-15m7-1c8-7 13-12 14-19-9 3-15 11-17 18m-13 1c-4 7-10 10-18 10 4-7 8-10 14-10"/>
 </g><g class="spores" aria-hidden="true" fill="#A8C681"><circle cx="25" cy="23" r="1.6"/><circle cx="84" cy="23" r="1"/><circle cx="195" cy="13" r="1.5"/><circle cx="271" cy="86" r="1.5"/><circle cx="283" cy="96" r="1"/><circle cx="124" cy="95" r="1.2"/><circle cx="56" cy="37" r=".9"/></g></svg>
-<div class="art-foot mono"><span>Heartbeat / 50 BPM</span><button type="button" class="motion-toggle" hidden>Play</button></div>
+<div class="art-foot mono"><span>Heartbeat / Six patterns</span><button type="button" class="motion-toggle" hidden>Play</button></div>
 </div></div>
 <section class="section" id="work" aria-labelledby="work-title"><div class="section-head"><p class="mono section-id">01 / Work</p><h2 id="work-title">Things I’ve built</h2></div>
 <div class="projects">
