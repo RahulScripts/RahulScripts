@@ -28,7 +28,7 @@
 /* Parent SVG translation pins (0,0) over the grip; only the inner group rotates. */
 .nail-slash .swing{transform-box:view-box;transform-origin:0 0;animation:nail-swing 390ms cubic-bezier(.2,.64,.29,1) both}
 .nail-slash .arc{animation:nail-arc 390ms ease-out both}
-@keyframes nail-swing{0%{transform:rotate(0deg);opacity:1}60%{opacity:1}100%{transform:rotate(96deg);opacity:0}}
+@keyframes nail-swing{0%{transform:rotate(0deg);opacity:1}60%{opacity:1}100%{transform:rotate(-96deg);opacity:0}}
 @keyframes nail-arc{0%{opacity:0}30%{opacity:.86}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce),(forced-colors:active){.nail-slash{display:none}}
 @media (forced-colors:active){.section::before{display:none}.hero-art{border:1px solid CanvasText;box-shadow:none}}
@@ -184,7 +184,7 @@ body{overflow-x:clip;container-type:inline-size}
     effect.setAttribute('focusable', 'false');
     effect.setAttribute('viewBox', '0 0 64 64');
     effect.style.transform = 'translate(' + (event.clientX - 23) + 'px,' + (event.clientY - 23) + 'px)';
-    effect.innerHTML = "<g class=\"hilt-pivot\" transform=\"translate(37.5 38.5)\"><g class=\"swing\"><g class=\"arc\"><path d=\"M-14.9-15.4A21.4 21.4 0 0 0-21 4a19.5 19.5 0 0 1 7.7-18Z\" fill=\"#a8c681\"/><path d=\"M-15-15A21.2 21.2 0 0 0-21 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></g><g class=\"blade\" transform=\"translate(-17.5 -18.5)\"><path fill=\"#EDF2DC\" stroke=\"#101E19\" stroke-width=\"1.5\" stroke-linejoin=\"round\" d=\"M3 3l6 2 8 9 2-1 2 2-3 3 3 3-2 2-3-3-2 2-2-2 1-2-9-9z\"/><path d=\"M6 6l9 9\" fill=\"none\" stroke=\"#64844D\" stroke-linecap=\"round\"/></g></g></g>";
+    effect.innerHTML = "<g class=\"hilt-pivot\" transform=\"translate(37.5 38.5)\"><g class=\"swing\"><g class=\"arc\" transform=\"rotate(3.8) matrix(0 1 1 0 0 0)\"><path d=\"M-14.9-15.4A21.4 21.4 0 0 0-21 4a19.5 19.5 0 0 1 7.7-18Z\" fill=\"#a8c681\"/><path d=\"M-15-15A21.2 21.2 0 0 0-21 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></g><g class=\"blade\" transform=\"translate(-17.5 -18.5)\"><path fill=\"#EDF2DC\" stroke=\"#101E19\" stroke-width=\"1.5\" stroke-linejoin=\"round\" d=\"M3 3l6 2 8 9 2-1 2 2-3 3 3 3-2 2-3-3-2 2-2-2 1-2-9-9z\"/><path d=\"M6 6l9 9\" fill=\"none\" stroke=\"#64844D\" stroke-linecap=\"round\"/></g></g></g>";
     document.body.append(effect);
     setTimeout(() => effect.remove(), 430);
   }, {capture:true, passive:true});
