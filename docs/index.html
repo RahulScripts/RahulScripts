@@ -30,19 +30,18 @@ body{overflow-x:clip;container-type:inline-size}
 .hero{position:relative;isolation:isolate;min-height:540px}
 .hero-backdrop{position:absolute;z-index:-1;inset-block:0;left:50%;width:100vw;width:100cqw;transform:translateX(-50%);overflow:hidden;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 87%,transparent)}
 .hero-backdrop svg{display:block;width:100%;height:100%}
-.greenpath-image{filter:sepia(.62) hue-rotate(40deg) saturate(.96)}
 .hero-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(16 30 25/.70) 0%,rgb(16 30 25/.69) 38%,rgb(16 30 25/.52) 58%,rgb(16 30 25/.60) 100%)}
-@media(max-width:740px){.hero{min-height:0;gap:80px}.hero-backdrop{bottom:176px}.hero-backdrop::after{background:linear-gradient(to bottom,rgb(16 30 25/.70) 0%,rgb(16 30 25/.70) 70%,rgb(16 30 25/.52) 100%)}}
+@media(max-width:740px){.hero{min-height:0;gap:80px}.hero-backdrop{bottom:146px}.hero-backdrop::after{background:linear-gradient(to bottom,rgb(16 30 25/.70) 0%,rgb(16 30 25/.70) 70%,rgb(16 30 25/.52) 100%)}}
 @media(forced-colors:active){.hero-backdrop{display:none}}
 /* A looping, illustrated P-QRS-T trace, not a live sensor. */
 .signal .trace-run,.signal .leaf-one,.signal .leaf-two,.signal .spores,.signal .signal-grid{animation:none}
 .hero-art.motion-ready .trace-run{animation:trace-drift 1.2s linear infinite}
-.hero-art.motion-ready .leaf-one{animation:leaf-sway 3.6s ease-in-out infinite alternate;transform-origin:0 110px}
-.hero-art.motion-ready .leaf-two{animation:leaf-sway 4.4s ease-in-out infinite alternate-reverse;transform-origin:300px 6px}
-.hero-art.motion-ready .spores{animation:spore-drift 4.8s ease-in-out infinite alternate}
-.hero-art.motion-ready .signal-grid{animation:grid-breathe 4.8s ease-in-out infinite alternate}
+.hero-art.motion-ready .leaf-one{animation:leaf-sway 5.14s ease-in-out infinite alternate;transform-origin:0 110px}
+.hero-art.motion-ready .leaf-two{animation:leaf-sway 6.28s ease-in-out infinite alternate-reverse;transform-origin:300px 6px}
+.hero-art.motion-ready .spores{animation:spore-drift 6.86s ease-in-out infinite alternate}
+.hero-art.motion-ready .signal-grid{animation:grid-breathe 6.86s ease-in-out infinite alternate}
 .hero-art.motion-ready:not(.playing) .signal *{animation-play-state:paused}
-@keyframes trace-drift{from{transform:translateX(0)}to{transform:translateX(-150px)}}
+@keyframes trace-drift{from{transform:translateX(0)}to{transform:translateX(-105px)}}
 @keyframes leaf-sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
 @keyframes spore-drift{from{transform:translate(0,3px);opacity:.42}to{transform:translate(3px,-4px);opacity:.88}}
 @keyframes grid-breathe{from{opacity:.54}to{opacity:.96}}
@@ -51,6 +50,21 @@ body{overflow-x:clip;container-type:inline-size}
 .motion-toggle:hover{border-color:var(--accent);color:var(--accent)}
 .motion-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .contact-email{overflow-wrap:anywhere}
+
+.hero-motes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 82%,transparent)}
+.hero-motes i{position:absolute;left:var(--x);top:var(--y);width:var(--dot);height:var(--dot);border-radius:50%;background:#ddeaaf;box-shadow:0 0 8px 1px #a8c681;opacity:.17}
+.hero.motion-ready .hero-motes i{animation:mote-wander var(--time) ease-in-out var(--phase) infinite alternate}
+.hero.motion-ready:not(.playing) .hero-motes i{animation-play-state:paused}
+@keyframes mote-wander{0%{transform:translate(0,6px);opacity:.14}55%{opacity:.48}100%{transform:translate(var(--drift),-29px);opacity:.2}}
+@media(max-width:740px){.hero-motes{bottom:146px;mask-image:linear-gradient(to bottom,transparent,#000 24%,#000 85%,transparent)}}
+@media(forced-colors:active){.hero-motes{display:none}}
+
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:42px;align-items:center}
+.recruiter-card{background:#172A21;border:1px solid var(--line);border-left:3px solid var(--moss);padding:22px 24px}
+.recruiter-card h3{margin:0 0 10px}
+.recruiter-card p:not(.section-id){max-width:40ch;margin:0 0 14px;color:var(--muted)}
+.recruiter-card a{font-weight:700;font-size:.92rem}
+@media(max-width:740px){.contact-grid{grid-template-columns:1fr;gap:23px}.recruiter-card{padding:18px 19px}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -61,19 +75,12 @@ body{overflow-x:clip;container-type:inline-size}
 </header>
 <main id="main">
 <div class="hero">
-<!-- Greenpath scene from Hollow Knight (Team Cherry), via Hollow Knight Wiki. The Knight is drawn as a separate vector layer. -->
+<!-- Team Cherry’s Hollow Knight, from the supplied screenshot, HUD removed and color graded. -->
 <div class="hero-backdrop" aria-hidden="true">
-  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" focusable="false">
-    <image class="greenpath-image" href="https://cdn.wikimg.net/en/hkwiki/images/9/9c/Screenshot_HK_Greenpath_01.png" width="800" height="450"/>
-    <g class="bench-knight" transform="translate(431 366)">
-      <ellipse cx="0" cy="4" rx="13" ry="2.2" fill="#0a100c" opacity=".6"/>
-      <path d="M-3 1q-6-3-4-8l4-10 13 2q-3 8 2 14L6 2 0 0z" fill="#213337" stroke="#0b1615" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M2 0q2 4 5 4m-9-4 1 4" fill="none" stroke="#0b1517" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-8-24q-5-5-5-14 4 6 10 8 4-2 8 0 5-2 9-8 0 9-4 14 3 4 2 8-2 7-11 7-9 0-12-6-2-4 3-9z" fill="#e3e8d2" stroke="#182524" stroke-width="1.3" stroke-linejoin="round"/>
-      <ellipse cx="-4.5" cy="-19" rx="2.35" ry="3.1" fill="#182423" transform="rotate(-9 -4.5 -19)"/><ellipse cx="6" cy="-19.4" rx="2.3" ry="3.1" fill="#182423" transform="rotate(10 6 -19.4)"/>
-    </g>
+  <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <image class="greenpath-image" href="greenpath-bench.webp" width="1672" height="941"/>
   </svg>
-</div>
+</div><div class="hero-motes" aria-hidden="true"><i style="--x:34%;--y:31%;--dot:2.6px;--time:13s;--phase:-4s;--drift:19px"></i><i style="--x:62%;--y:49%;--dot:4px;--time:17s;--phase:-2s;--drift:-14px"></i><i style="--x:57%;--y:65%;--dot:2.9px;--time:14s;--phase:-9s;--drift:19px"></i><i style="--x:74%;--y:19%;--dot:3.1px;--time:13s;--phase:-2s;--drift:-14px"></i><i style="--x:80%;--y:68%;--dot:4.2px;--time:16s;--phase:-8s;--drift:19px"></i><i style="--x:90%;--y:54%;--dot:2.2px;--time:15s;--phase:-5s;--drift:-14px"></i><i style="--x:71%;--y:78%;--dot:4.8px;--time:18s;--phase:-12s;--drift:19px"></i><i style="--x:45%;--y:70%;--dot:3px;--time:17s;--phase:-4s;--drift:-14px"></i><i style="--x:66%;--y:39%;--dot:2.6px;--time:12s;--phase:-1s;--drift:19px"></i><i style="--x:84%;--y:34%;--dot:2.9px;--time:19s;--phase:-9s;--drift:-14px"></i><i style="--x:53%;--y:22%;--dot:2.5px;--time:13s;--phase:-11s;--drift:19px"></i><i style="--x:95%;--y:76%;--dot:3.8px;--time:16s;--phase:-4s;--drift:-14px"></i></div>
 <div><p class="mono eyebrow">Computer science student · backend &amp; DevOps</p>
 <h1>Rahul <i>Halli.</i></h1>
 <p class="lede">I like building the stuff behind the button: APIs, background jobs, and things that need to happen in real time. I also turned my Spotify history into a dashboard, because the yearly recap wasn’t enough.</p>
@@ -81,9 +88,9 @@ body{overflow-x:clip;container-type:inline-size}
 </div>
 <div class="hero-art">
 <div class="art-top mono"><span><i class="light"></i> Desk signal</span><span>RH / 01</span></div>
-<svg class="signal" viewBox="0 0 300 117" role="img" aria-label="Illustrated heartbeat waveform with leaves" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" stroke="#364D3C" stroke-width="1" fill="none"/></pattern><path id="ecg-beat" d="M0 59h23q4 0 7-4t9 0q3 4 9 4h9l4 5 6-31 6 48 6-22h13q5 0 10-6t12 0q5 6 14 6h22"/></defs>
+<svg class="signal" viewBox="0 0 300 117" role="img" aria-label="Illustrated heartbeat waveform with leaves" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" stroke="#364D3C" stroke-width="1" fill="none"/></pattern><path id="ecg-beat" d="M0 59h13q3 0 6-4t7 0q3 4 7 4h6l4 4 5-31 6 48 6-21h6q4 0 8-6t9 0q4 6 10 6h12"/></defs>
 <rect class="signal-grid" width="300" height="117" fill="url(#grid)"/><path d="M0 59h300" stroke="#638365" stroke-dasharray="3 5"/>
-<g class="trace-run" fill="none" stroke="#A8C681" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#ecg-beat"/><use href="#ecg-beat" x="150"/><use href="#ecg-beat" x="300"/></g><g aria-hidden="true" fill="none" stroke="#719360" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+<g class="trace-run" fill="none" stroke="#A8C681" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#ecg-beat"/><use href="#ecg-beat" x="105"/><use href="#ecg-beat" x="210"/><use href="#ecg-beat" x="315"/></g><g aria-hidden="true" fill="none" stroke="#719360" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
 <path class="leaf-one" d="M0 110C26 105 41 104 69 84M14 107c-6-12-5-21 0-27 6 8 8 16 5 25M25 105c1-13 7-20 16-24-1 11-6 18-15 24M32 115c12-8 23-11 34-9-6 9-17 10-34 9M45 100c2-11 6-16 16-20-2 9-7 15-16 20M78 117c3-8 10-14 17-16-1 7-6 13-11 16"/>
 <path class="leaf-two" d="M300 6c-27 12-51 18-82 16m49-4c8 4 13 8 15 16-11-2-19-6-23-14m22-8c6 3 14 8 17 17-8-1-17-6-22-15m-34 8c7 5 10 10 11 16-10-3-16-8-19-15m7-1c8-7 13-12 14-19-9 3-15 11-17 18m-13 1c-4 7-10 10-18 10 4-7 8-10 14-10"/>
 </g><g class="spores" aria-hidden="true" fill="#A8C681"><circle cx="25" cy="23" r="1.6"/><circle cx="84" cy="23" r="1"/><circle cx="195" cy="13" r="1.5"/><circle cx="271" cy="86" r="1.5"/><circle cx="283" cy="96" r="1"/><circle cx="124" cy="95" r="1.2"/><circle cx="56" cy="37" r=".9"/></g></svg>
@@ -98,20 +105,23 @@ body{overflow-x:clip;container-type:inline-size}
 <div><p class="mono section-id">02 / About</p><h2 id="about-title">What I like working on</h2><p>I’ve worked on backend systems for scheduled messages and payment reminders. I like figuring out where things wait, what happens when a job has to retry, and how to tell when something quietly stopped working.</p><p><strong>Usually reaching for:</strong> Python, FastAPI, SQL, Redis, Docker, and TypeScript.</p></div>
 <div class="note"><p class="mono section-id">Off the clock</p><h2>That NieR soundtrack, though.</h2><p><cite>NieR:Automata</cite> got me with the music, the ruined world, and that ending. If you know, you know.</p><p><a href="https://github.com/RahulScripts?tab=stars">My GitHub stars ↗</a> are another pretty good record of what I get curious about.</p></div>
 </section>
-<section class="section" id="contact" aria-labelledby="contact-title"><p class="mono section-id">03 / Contact</p><h2 id="contact-title">Say hi.</h2><p class="lede">I’m open to backend, platform, and DevOps roles. You can reach me by email or LinkedIn.</p><div class="links"><a class="contact-email" href="mailto:hallirahul777@gmail.com">hallirahul777@gmail.com</a><a href="https://www.linkedin.com/in/rahul1106/">LinkedIn ↗</a><a href="https://github.com/RahulScripts">GitHub ↗</a></div></section>
+<section class="section contact-grid" id="contact" aria-labelledby="contact-title"><div><p class="mono section-id">03 / Contact</p><h2 id="contact-title">Say hi.</h2><p class="lede">I’m open to backend, platform, and DevOps roles. You can reach me by email or LinkedIn.</p><div class="links"><a class="contact-email" href="mailto:hallirahul777@gmail.com">hallirahul777@gmail.com</a><a href="https://www.linkedin.com/in/rahul1106/">LinkedIn ↗</a><a href="https://github.com/RahulScripts">GitHub ↗</a></div></div><aside class="recruiter-card" aria-labelledby="recruiter-title"><p class="mono section-id">For recruiters</p><h3 id="recruiter-title">Backend &amp; DevOps</h3><p>Built scheduled messaging and payment-reminder workflows with FastAPI, Celery, and Redis.</p><a class="resume-link" href="mailto:hallirahul777@gmail.com?subject=R%C3%A9sum%C3%A9%20request">Request résumé ↗</a></aside></section>
 </main><footer class="foot mono"><span>Rahul Halli / <span class="footer-quote">“Rest here. There’s more to explore.”</span></span><a href="#top">Back to top ↑</a></footer>
 </div><script>
 (() => {
   const card = document.querySelector('.hero-art');
   const control = document.querySelector('.motion-toggle');
+  const hero = document.querySelector('.hero');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const setPlaying = (playing) => {
     card.classList.toggle('playing', playing);
+    hero.classList.toggle('playing', playing);
     control.textContent = playing ? 'Pause' : 'Play';
-    control.setAttribute('aria-label', playing ? 'Pause heartbeat animation' : 'Play heartbeat animation');
+    control.setAttribute('aria-label', playing ? 'Pause heartbeat and background motion' : 'Play heartbeat and background motion');
   };
   setPlaying(!preference.matches);
   card.classList.add('motion-ready');
+  hero.classList.add('motion-ready');
   control.hidden = false;
   control.addEventListener('click', () => setPlaying(!card.classList.contains('playing')));
   preference.addEventListener('change', (event) => setPlaying(!event.matches));
