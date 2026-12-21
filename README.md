@@ -11,7 +11,6 @@ I like building the parts of an app you only notice when they break: the API beh
 | Project | What’s inside |
 | --- | --- |
 | [**SonicPrint**](https://github.com/RahulScripts/SonicPrint) | A local-only listening dashboard for Spotify data exports. Python cleans and analyzes the raw history; React and TypeScript turn it into timelines, streaks, and listening patterns. |
-| [**FuzzyFanControl**](https://github.com/RahulScripts/FuzzyFanControl) | A FastAPI + React lab project that maps temperature to fan speed and lets you see how the fuzzy rules reach their decision. |
 | [**MarketPlay**](https://github.com/RahulScripts/MarketPlay) | A TypeScript SDK I co-built for Algorand marketplaces, with a CLI, fixed-price listings, and atomic payments. |
 
 ### What I’m working on
