@@ -11,6 +11,7 @@ I like building the parts of an app you only notice when they break: the API beh
 | Project | What’s inside |
 | --- | --- |
 | [**AegisScan**](https://github.com/RahulScripts/AegisScan-Public) (final-year team project) | AI-assisted authorized web vulnerability assessment; FastAPI, PostgreSQL, hybrid vector + BM25 RAG, structured LLM analysis, and retrieval evaluation. |
+| [**AQUA**](https://github.com/RahulScripts/AQUA) (in development) | Lightweight terminal harness for local GGUF models and hosted LLM APIs; model discovery, context and output budgets, Markdown/math rendering, resource telemetry and read-only project tools. |
 | [**SonicPrint**](https://github.com/RahulScripts/SonicPrint) | A local-only listening dashboard for Spotify data exports. Python cleans and analyzes the raw history; React and TypeScript turn it into timelines, streaks, and listening patterns. |
 | [**MarketPlay**](https://github.com/RahulScripts/MarketPlay) | A TypeScript SDK I co-built for Algorand marketplaces, with a CLI, fixed-price listings, and atomic payments. |
 
